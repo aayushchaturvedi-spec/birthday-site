@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Queen ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: white;
+            transition: background 1s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid white;
+        }
+
+        h1 { font-size: 30px; }
+
+        #countdown {
+            font-size: 22px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: white;
+            color: #ff4d6d;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255,255,255,0.6);
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card" id="mainCard">
+
+    <img src="cute.jpg" alt="Her Photo">
+
+    <h1>Jaya ❤️</h1>
+
+    <div id="countdown"></div>
+
+    <div id="message"></div>
+
+    <audio id="bgMusic" src="song.mp3"></audio>
+
+</div>
+
+<script>
+
+    // 🔥 CHANGE TO REAL BIRTHDAY
+    var birthday = new Date("March 9, 2026 00:00:00").getTime();
+
+    var x = setInterval(function() {
+
+        var now = new Date().getTime();
+        var distance = birthday - now;
+
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            days + " Days " + hours + " Hours "
+            + minutes + " Minutes " + seconds + " Seconds ";
+
+        if (distance < 0) {
+            clearInterval(x);
+
+            document.getElementById("countdown").innerHTML =
+                "💖 It's Your Special Day 💖";
+
+            document.getElementById("message").innerHTML =
+                "<button onclick='openSurprise()'>Open My Heart 💌</button>";
+        }
+
+    }, 1000);
+
+
+    function openSurprise() {
+
+        document.getElementById("mainCard").innerHTML = `
+            <div style="animation: fadeIn 2s ease;">
+                <h1 style="
+                    font-size:38px;
+                    text-shadow: 0 0 15px rgba(255,255,255,0.8);
+                ">
+                    💖 Happy Birthday Jaya 💖
+                </h1>
+
+                <p id="typingText"
+                   style="
+                    margin-top:30px;
+                    font-size:20px;
+                    line-height:1.8;
+                ">
+                </p>
+
+                <audio id="bgMusic" src="song.mp3"></audio>
+            </div>
+        `;
+
+        fadeMusic();
+        typeRomanticMessage();
+    }
+
+
+    function typeRomanticMessage() {
+
+        const text = `
+From the moment you entered my life,
+everything became more beautiful 🌸
+
+Your smile is my peace.
+Your laugh is my happiness.
+
+You are not just special today —
+you are special every single day 💕
+
+Forever yours,
+Aayuu 💖
+`;
+
+        let i = 0;
+        const speed = 40;
+        const element = document.getElementById("typingText");
+
+        function typing() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, speed);
+            }
+        }
+
+        typing();
+    }
+
+
+    function fadeMusic() {
+        const music = document.getElementById("bgMusic");
+        music.volume = 0;
+        music.play();
+
+        let vol = 0;
+        const fade = setInterval(() => {
+            if (vol < 1) {
+                vol += 0.05;
+                music.volume = vol;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+    }
+
+
+    function createHeart() {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 800);
+
+</script>
+
+</body>
+</html>
